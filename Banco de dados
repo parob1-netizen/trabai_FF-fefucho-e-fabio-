@@ -1,1 +1,25 @@
+CREATE TABLE usuarios (
+    id BIGSERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
+CREATE TABLE pecas_custom (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(120) NOT NULL,
+    category VARCHAR(30) NOT NULL,
+    image VARCHAR(255),
+    alt VARCHAR(255),
+    description TEXT,
+    selo_conformidade_verde BOOLEAN NOT NULL
+);
+
+CREATE TABLE curtidas (
+    id BIGSERIAL PRIMARY KEY,
+    usuario_id BIGINT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    peca_id BIGINT NOT NULL REFERENCES pecas_custom(id) ON DELETE CASCADE,
+    curtido_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (usuario_id, peca_id)
+);
